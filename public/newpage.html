@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display Data</title>
+  <link rel="stylesheet" href="stylepage.css">
+</head>
+<body>
+  <h1>Users</h1>
+  <table id="usersTable">
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Number</th>
+        <th>Keluhan</th>
+        <th>Tanggal</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  <button id="backButton" class="nav-button">Kembali</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      fetch('/api/users')
+        .then(response => response.json())
+        .then(data => {
+          const tableBody = document.querySelector('#usersTable tbody');
+          data.forEach(user => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${user.name}</td>
+              <td>${user.no_tlp}</td>
+              <td>${user.keluhan}</td>
+              <td>${user.currentDate}</td>
+              <td><button class="delete-button" data-id="${user._id}">Hapus</button></td>
+            `;
+            tableBody.appendChild(row);
+          });
+
+          // Add event listeners to delete buttons
+          document.querySelectorAll('.delete-button').forEach(button => {
+            button.addEventListener('click', function() {
+              const id = this.getAttribute('data-id');
+              fetch(`/api/users/${id}`, {
+                method: 'DELETE'
+              })
+              .then(response => response.json())
+              .then(data => {
+                if (data.success) {
+                  this.closest('tr').remove();
+                } else {
+                  alert('Failed to delete the record.');
+                }
+              })
+              .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to delete the record.');
+              });
+            });
+          });
+        });
+
+        document.getElementById('backButton').addEventListener('click', function() {
+          history.back();
+        });
+    });
+  </script>
+</body>
+</html>

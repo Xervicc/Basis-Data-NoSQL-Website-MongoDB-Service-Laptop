@@ -1,0 +1,65 @@
+h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    color: white;
+    margin-bottom: 100px;
+}
+
+body{
+    background-color: #183D3D;
+}
+
+.container{
+    display: grid;
+    grid-template-rows: 80px auto 1fr auto 50px;
+    grid-template-columns: 1fr 4fr 1fr;
+    height: 100vh;
+    grid-template-areas: 
+        "header     header      header"
+        "left-aside banner      right-aside"
+        "left-aside main        right-aside"
+        "left-aside low-content right-aside"
+        "footer     footer      footer     ";
+        grid-gap: 10px; padding: 10px;
+        font-weight: 600; font-size: 20px ;
+
+    }
+
+form input {
+    display: block;
+    margin-bottom: 20px;
+    width: 600px;
+    height: 40px;
+    background-color: antiquewhite;
+    border-radius: 10px;
+    margin-left: 30px;
+}
+label{
+    margin-left: 33px;
+    color: white;
+    font-size: larger   ;
+}
+form button {
+    margin-top: 10px;
+    margin-left: 30px;
+    height: 50px;
+    width: 70px;
+    border-radius: 9px;
+    background-color: #6D5D6E;
+}
+
+header button{
+    display: inline;
+}
+
+.nav-button{
+    margin-left: 30px;
+    margin-top: 20px;
+    background-color: seagreen;
+    height: 50px;
+    width: 100px;
+    border-radius: 9px;
+    color: white;
+
+}
+    

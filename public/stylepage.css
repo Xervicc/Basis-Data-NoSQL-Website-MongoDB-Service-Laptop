@@ -1,0 +1,35 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: azure;
+  color: black;
+}
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+}
+
+body {
+  background-color: wheat;
+}
+
+button {
+  margin-top: 30px;
+  background-color: red;
+  height: 50px;
+  width: auto;
+  border-radius: 10px;
+}
+
+.delete-button {
+  background-color: crimson;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: darkred;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrean Service</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        window.onload = function() {
+            
+            var today = new Date();
+            var day = String(today.getDate()).padStart(2, '0');
+            var month = String(today.getMonth() + 1).padStart(2, '0'); 
+            var year = today.getFullYear();
+
+            
+            var currentDate = year + '-' + month + '-' + day;
+
+            document.getElementById('currentDate').value = currentDate;
+        };
+    </script>
+</head>
+<body>
+    <h1>ANTREAN N BASKE SERVICE LAPTOP</h1>
+
+    <form id="inputData">
+        <label for="name">Nama Cust</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+        
+        <label for="number">No Telephone</label>
+        <input type="number" id="no_tlp" placeholder="No Telephone" required>
+
+        <label for="keluhan">Keluhan Customer</label>
+        <input type="text" id="keluhan" placeholder="Keluhan Cust">
+
+        <label for="currentDate">Tanggal Diterima</label>
+        <input type="date" id="currentDate" name="currentDate">
+        <button id="kirim" type="submit">Submit</button>
+    </form>
+    
+    <form id="nav" action="newpage.html">
+        <button type="submit" class="nav-button">Lihat Antrian</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
